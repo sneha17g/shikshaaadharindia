@@ -358,7 +358,7 @@ export default function InstitutesPage() {
   return (
     <div className="bg-[#F7F9FC] text-slate-800">
       {/* 1 & 2 & 3: Breadcrumb + Hero + Large Search Interface */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#172D50] via-[#1c3a68] to-[#3975BB] py-12 text-white sm:py-16">
+      <section className="relative -mt-[86px] overflow-hidden bg-gradient-to-br from-[#032d62] via-brand-blue to-[#0a5b9e] pt-[calc(3rem_+_86px)] pb-12 text-white sm:-mt-[94px] sm:pt-[calc(4rem_+_94px)] sm:pb-16">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-[#F4A340]/15 blur-3xl"

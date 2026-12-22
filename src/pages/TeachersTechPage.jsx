@@ -372,7 +372,7 @@ export default function TeachersTechPage() {
   return (
     <div className="bg-[#F7F9FC] text-slate-800">
       {/* Breadcrumb + Hero */}
-      <section className="bg-[#172D50] py-12 text-white sm:py-16">
+      <section className="relative -mt-[86px] overflow-hidden bg-gradient-to-br from-[#032d62] via-brand-blue to-[#0a5b9e] pt-[calc(3rem_+_86px)] pb-12 text-white sm:-mt-[94px] sm:pt-[calc(4rem_+_94px)] sm:pb-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <nav aria-label="Breadcrumb" className="text-xs font-medium text-slate-300">
             <Link to="/" className="hover:text-[#F4A340] transition-colors">
