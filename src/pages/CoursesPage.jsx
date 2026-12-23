@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
-  Search,
   Clock,
   Award,
   Briefcase,
@@ -26,7 +25,7 @@ import {
 import courseBanner from '../assets/img/course-banner.svg';
 import { COURSES, CATEGORIES, INSTITUTES, POPULAR_CITIES } from '../data/siteData';
 import { useShortlist } from '../context/ShortlistContext';
-import { CampusHeroBackground } from '../components/ui/CampusHeroBackground';
+import { HeroSearch } from '../components/sections/HeroSearch';
 
 const CATEGORY_ICONS = {
   schools: School,
@@ -186,17 +185,6 @@ export default function CoursesPage() {
     setSortBy('relevance');
     setCurrentPage(1);
     setSearchParams({}, { replace: true });
-    triggerLoadingFeedback();
-  };
-
-  const handleHeroSearch = (e) => {
-    e.preventDefault();
-    const next = new URLSearchParams();
-    if (query.trim()) next.set('q', query.trim());
-    if (selectedCity) next.set('city', selectedCity);
-    if (category) next.set('category', category);
-    if (sortBy !== 'relevance') next.set('sort', sortBy);
-    setSearchParams(next, { replace: true });
     triggerLoadingFeedback();
   };
 
@@ -460,91 +448,7 @@ export default function CoursesPage() {
 
   return (
     <div className="bg-[#F7F9FC] text-slate-800">
-      {/* 1 & 2: Breadcrumb + Course Discovery Hero */}
-      <section className="relative overflow-hidden border-b border-slate-200 bg-gradient-to-br from-white via-white to-brand-ice py-12 text-slate-800 sm:py-16">
-        <CampusHeroBackground />
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <nav aria-label="Breadcrumb" className="text-xs font-medium text-slate-500">
-            <Link to="/" className="transition-colors hover:text-brand-blue">
-              Home
-            </Link>
-            <span className="mx-2 text-slate-400">/</span>
-            <span className="font-semibold text-brand-blue">Courses</span>
-          </nav>
-
-          <div className="mt-4 max-w-3xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-blue/10 bg-brand-ice px-3 py-1 text-xs font-semibold text-brand-blue">
-              <BookOpen className="h-3.5 w-3.5" />
-              Course &amp; Skill Discovery
-            </span>
-            <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-brand-blue sm:text-4xl lg:text-5xl">
-              Find the Right Course for Your Future
-            </h1>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
-              Explore career-ready IT, competitive exam, and skill-development programs from
-              institutes across India — compare duration, fees, and learning modes.
-            </p>
-          </div>
-
-          {/* Search Interface */}
-          <form
-            onSubmit={handleHeroSearch}
-            className="mt-8 grid gap-2.5 rounded-2xl border border-slate-200 bg-white p-2.5 text-slate-800 shadow-lg shadow-slate-900/5 sm:grid-cols-12"
-          >
-            <div className="flex items-center gap-2.5 px-3 py-2 sm:col-span-5">
-              <Search className="h-4 w-4 shrink-0 text-[#3975BB]" />
-              <input
-                type="text"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search course, skill or institute..."
-                className="w-full text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none"
-              />
-            </div>
-
-            <div className="flex items-center gap-2 border-t border-slate-100 px-3 py-2 sm:col-span-3 sm:border-l sm:border-t-0">
-              <MapPin className="h-4 w-4 shrink-0 text-[#F4A340]" />
-              <select
-                aria-label="Select city"
-                value={selectedCity}
-                onChange={(e) => setSelectedCity(e.target.value)}
-                className="w-full bg-transparent text-sm font-semibold text-slate-700 focus:outline-none cursor-pointer"
-              >
-                <option value="">All Cities</option>
-                {POPULAR_CITIES.map((city) => (
-                  <option key={city} value={city}>
-                    {city}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div className="flex items-center gap-2 border-t border-slate-100 px-3 py-2 sm:col-span-2 sm:border-l sm:border-t-0">
-              <select
-                aria-label="Course Category"
-                value={category}
-                onChange={(e) => setCategory(e.target.value)}
-                className="w-full bg-transparent text-sm font-semibold text-slate-700 focus:outline-none cursor-pointer"
-              >
-                <option value="">All Categories</option>
-                {CATEGORIES.map((c) => (
-                  <option key={c.id} value={c.name}>
-                    {c.name}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <button
-              type="submit"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#F4A340] px-4 py-2.5 text-sm font-bold text-[#172D50] transition-colors hover:bg-[#e5932d] sm:col-span-2 cursor-pointer"
-            >
-              <Search className="h-4 w-4" />
-              Search Courses
-            </button>
-          </form>
-        </div>
-      </section>
+      <HeroSearch titlePrefix="Find the Right" titleAccent="Course for Your Future" />
 
       {/* 4: Featured Courses Section */}
       <section className="mx-auto max-w-7xl px-4 pt-10 pb-8 sm:px-6 lg:px-8">

@@ -12,7 +12,10 @@ const POPULAR_SEARCHES = [
   'Home Tuition',
 ];
 
-export function HeroSearch() {
+export function HeroSearch({
+  titlePrefix = 'Your Complete Education &',
+  titleAccent = 'Career Discovery Platform',
+}) {
   const [query, setQuery] = useState('');
   const [city, setCity] = useState('');
   const [category, setCategory] = useState('');
@@ -46,8 +49,8 @@ export function HeroSearch() {
         </div>
 
         <h1 className="mt-5 max-w-5xl text-3xl font-extrabold leading-tight tracking-tight text-brand-blue sm:text-3xl lg:text-4xl">
-          Your Complete Education &amp;{' '}
-          <span className="text-brand-green">Career Discovery Platform</span>
+          {titlePrefix}{' '}
+          <span className="text-brand-green">{titleAccent}</span>
         </h1>
 
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-700 sm:text-lg">

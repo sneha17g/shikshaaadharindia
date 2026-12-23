@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Star, MapPin, ShieldCheck, ArrowRight, Sparkles, BookOpen, Laptop } from 'lucide-react';
-import instituteBanner from '../assets/img/institute-banner.svg';
+import campusStudentBanner from '../assets/img/home-campus-student.png';
 import { INSTITUTES } from '../data/siteData';
 import { useShortlist } from '../context/ShortlistContext';
 import { HeroSearch } from '../components/sections/HeroSearch';
@@ -79,9 +79,10 @@ export default function HomePage() {
               <Card key={inst.id} className="flex h-full flex-col overflow-hidden !p-0">
                 <div className="relative h-44 overflow-hidden bg-[#172D50]/5">
                   <img
-                    src={inst.coverImage || instituteBanner}
-                    alt={inst.name}
-                    className="h-full w-full object-cover transition-transform duration-300 hover:scale-105"
+                    src={inst.coverImage || campusStudentBanner}
+                    alt="Student on a college campus"
+                    loading="lazy"
+                    className="h-full w-full object-cover object-right transition-transform duration-300 hover:scale-105"
                   />
                   <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
                     {inst.featured && <span className="inline-flex items-center gap-1 rounded-full bg-[#F4A340] px-2.5 py-1 text-[11px] font-bold text-[#172D50]"><Sparkles className="h-3 w-3" />Featured</span>}
