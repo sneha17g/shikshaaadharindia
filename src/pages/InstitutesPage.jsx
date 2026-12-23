@@ -26,6 +26,7 @@ import {
 import instituteBanner from '../assets/img/institute-banner.svg';
 import { INSTITUTES, CATEGORIES, POPULAR_CITIES } from '../data/siteData';
 import { useShortlist } from '../context/ShortlistContext';
+import { CampusHeroBackground } from '../components/ui/CampusHeroBackground';
 
 const CATEGORY_CARDS = [
   { label: 'Schools', value: 'Schools', icon: School, hint: 'CBSE, ICSE & State Board' },
@@ -359,6 +360,7 @@ export default function InstitutesPage() {
     <div className="bg-[#F7F9FC] text-slate-800">
       {/* 1 & 2 & 3: Breadcrumb + Hero + Large Search Interface */}
       <section className="relative overflow-hidden border-b border-slate-200 bg-gradient-to-br from-white via-white to-brand-ice py-12 text-slate-800 sm:py-16">
+        <CampusHeroBackground />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-brand-blue/5 blur-3xl"

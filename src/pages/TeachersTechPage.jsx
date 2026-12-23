@@ -21,6 +21,7 @@ import {
   POPULAR_CITIES,
 } from '../data/siteData';
 import { useShortlist } from '../context/ShortlistContext';
+import { CampusHeroBackground } from '../components/ui/CampusHeroBackground';
 
 const CLASS_LEVEL_OPTIONS = [
   'Class 11–12',
@@ -373,6 +374,7 @@ export default function TeachersTechPage() {
     <div className="bg-[#F7F9FC] text-slate-800">
       {/* Breadcrumb + Hero */}
       <section className="relative overflow-hidden border-b border-slate-200 bg-gradient-to-br from-white via-white to-brand-ice py-12 text-slate-800 sm:py-16">
+        <CampusHeroBackground />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <nav aria-label="Breadcrumb" className="text-xs font-medium text-slate-500">
             <Link to="/" className="transition-colors hover:text-brand-blue">

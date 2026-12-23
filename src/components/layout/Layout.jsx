@@ -3,6 +3,7 @@ import { Footer } from './Footer';
 import { ShortlistProvider } from '../../context/ShortlistContext';
 import { CompareBar } from '../ui/CompareBar';
 import { EnquireModal } from '../ui/EnquireModal';
+import { AuthModal } from '../ui/AuthModal';
 
 export function Layout({ children }) {
   return (
@@ -13,6 +14,7 @@ export function Layout({ children }) {
         <Footer />
         <CompareBar />
         <EnquireModal />
+        <AuthModal />
       </div>
     </ShortlistProvider>
   );

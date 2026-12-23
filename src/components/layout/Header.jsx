@@ -3,6 +3,7 @@ import { NavLink, Link, useNavigate } from 'react-router-dom';
 import { Menu, X, ArrowUpRight, LogIn, Search } from 'lucide-react';
 import logo from '../../assets/img/logo.svg';
 import { SITE_INFO } from '../../data/siteData';
+import { useShortlist } from '../../context/ShortlistContext';
 import { Button } from '../ui/Button';
 import { CityDropdown } from '../ui/CityDropdown';
 
@@ -21,6 +22,7 @@ export function Header() {
   const [selectedCity, setSelectedCity] = useState('All Cities');
   const [isScrolled, setIsScrolled] = useState(false);
   const navigate = useNavigate();
+  const { openAuth } = useShortlist();
 
   useEffect(() => {
     const updateScrollState = () => setIsScrolled(window.scrollY > 24);
@@ -99,21 +101,22 @@ export function Header() {
               <Search className="h-5 w-5 min-[1800px]:h-6 min-[1800px]:w-6" />
             </button>
             <Button
+              onClick={() => openAuth('login')}
               size="sm"
               variant="outline"
-              className="whitespace-nowrap rounded-lg border-blue-100 bg-blue-50 px-2.5 py-2 text-xs text-blue-700 hover:bg-blue-100 min-[1800px]:px-5 min-[1800px]:py-3 min-[1800px]:text-base"
+              className="!h-10 whitespace-nowrap rounded-xl border-slate-300 bg-white px-3 text-xs text-slate-700 shadow-sm hover:border-brand-blue/40 hover:bg-brand-ice min-[1800px]:!h-12 min-[1800px]:px-5 min-[1800px]:text-base"
             >
-              <LogIn className="h-4 w-4" />
+              <LogIn className="h-4 w-4 text-brand-blue" />
               Login / Sign up
             </Button>
             <Link to="/institutes">
               <Button
                 size="sm"
                 variant="green"
-                className="whitespace-nowrap rounded-lg px-2.5 py-2 text-xs min-[1800px]:px-6 min-[1800px]:py-3 min-[1800px]:text-base"
+                className="!h-10 whitespace-nowrap rounded-xl px-3.5 text-xs shadow-md shadow-brand-green/20 transition-transform hover:-translate-y-0.5 min-[1800px]:!h-12 min-[1800px]:px-5 min-[1800px]:text-base"
               >
                 List Your Institute
-                <ArrowUpRight className="h-3.5 w-3.5" />
+                <ArrowUpRight className="h-4 w-4" />
               </Button>
             </Link>
           </div>
@@ -157,15 +160,19 @@ export function Header() {
                 fullWidth
               />
               <Button
+                onClick={() => {
+                  setMobileOpen(false);
+                  openAuth('login');
+                }}
                 variant="outline"
                 size="md"
-                className="w-full rounded-full"
+                className="h-11 w-full rounded-xl border-slate-300 bg-white text-slate-700 shadow-sm hover:bg-brand-ice"
               >
-                <LogIn className="h-4 w-4" />
+                <LogIn className="h-4 w-4 text-brand-blue" />
                 Login / Sign up
               </Button>
               <Link to="/institutes" onClick={() => setMobileOpen(false)}>
-                <Button className="w-full rounded-full" size="md">
+                <Button className="h-11 w-full rounded-xl shadow-md shadow-brand-green/20" variant="green" size="md">
                   List Your Institute
                   <ArrowUpRight className="h-4 w-4" />
                 </Button>
