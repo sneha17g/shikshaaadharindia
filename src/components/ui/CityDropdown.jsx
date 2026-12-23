@@ -7,6 +7,7 @@ export function CityDropdown({
   onChange,
   fullWidth = false,
   dark = false,
+  buttonClassName = '',
 }) {
   const [open, setOpen] = useState(false);
   const [search, setSearch] = useState('');
@@ -71,7 +72,7 @@ export function CityDropdown({
               ? 'border-white/60 ring-2 ring-white/15'
               : 'border-brand-blue ring-2 ring-brand-blue/15'
             : ''
-        }`}
+        } ${buttonClassName}`}
       >
         <span className="flex items-center gap-1.5 truncate">
           <MapPin

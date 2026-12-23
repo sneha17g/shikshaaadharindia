@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Link, useNavigate } from 'react-router-dom';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X, ArrowUpRight, LogIn, Search } from 'lucide-react';
 import logo from '../../assets/img/logo.svg';
 import { SITE_INFO } from '../../data/siteData';
 import { Button } from '../ui/Button';
@@ -41,31 +41,29 @@ export function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-40 px-3 sm:px-5 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-slate-50/90 py-1 backdrop-blur-md'
-          : 'bg-transparent py-3'
+      className={`sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 px-3 backdrop-blur-md transition-all duration-300 ${
+        isScrolled ? 'py-1' : 'py-2'
       }`}
     >
-      <div className="mx-auto max-w-7xl rounded-[2rem] border border-orange-300/30 bg-[linear-gradient(110deg,#1d4782_0%,#142e60_55%,#101e48_100%)] shadow-[0_12px_36px_rgba(8,24,58,0.2)]">
-        <div className="flex items-center justify-between gap-3 px-3 py-2.5 sm:gap-4 sm:px-5 lg:px-7">
-          <Link to="/" className="group flex shrink-0 items-center gap-2.5 sm:gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white p-1 ring-1 ring-white/30 transition-transform duration-200 group-hover:scale-105 sm:h-12 sm:w-12">
+      <div className="mx-auto w-full max-w-[1900px] px-2">
+        <div className="flex items-center justify-between gap-3 px-1 py-2">
+          <Link to="/" className="group flex shrink-0 items-center gap-2">
+            <div className="flex h-10 w-10 items-center justify-center transition-transform duration-200 group-hover:scale-105 min-[1800px]:h-14 min-[1800px]:w-14">
               <img src={logo} alt="Shiksha Aadhar India" className="h-full w-full" />
             </div>
             <div>
-              <div className="whitespace-nowrap text-sm font-extrabold leading-tight tracking-tight text-white sm:text-base lg:text-lg">
+              <div className="whitespace-nowrap text-base font-extrabold leading-tight tracking-tight text-brand-blue min-[1800px]:text-[28px]">
                 {SITE_INFO.brandName}{' '}
-                <span className="text-orange-300">{SITE_INFO.brandSuffix}</span>
+                <span className="text-brand-green">{SITE_INFO.brandSuffix}</span>
               </div>
-              <p className="hidden text-[10px] font-medium text-blue-100/70 sm:block">
+              <p className="hidden text-[9px] font-medium text-slate-500 sm:block min-[1800px]:text-xs">
                 {SITE_INFO.tagline}
               </p>
             </div>
           </Link>
 
           <nav
-            className="hidden items-center gap-0.5 xl:flex"
+            className="hidden items-center gap-2 min-[1100px]:flex min-[1500px]:gap-4 min-[1800px]:gap-7"
             aria-label="Main navigation"
           >
             {NAV_ITEMS.map((item) => (
@@ -74,10 +72,10 @@ export function Header() {
                 to={item.to}
                 end={item.to === '/'}
                 className={({ isActive }) =>
-                  `whitespace-nowrap rounded-full px-2.5 py-2 text-xs font-semibold transition-all duration-150 2xl:px-3 2xl:text-sm ${
+                  `whitespace-nowrap py-2 text-xs transition-colors duration-150 min-[1500px]:text-sm min-[1800px]:text-[17px] ${
                     isActive
-                      ? 'bg-white/10 text-orange-200'
-                      : 'text-white/90 hover:bg-white/10 hover:text-white'
+                      ? 'font-bold text-brand-blue'
+                      : 'font-medium text-slate-800 hover:text-brand-blue'
                   }`
                 }
               >
@@ -86,20 +84,33 @@ export function Header() {
             ))}
           </nav>
 
-          <div className="hidden items-center gap-2 xl:flex">
-            <CityDropdown value={selectedCity} onChange={handleCityChange} dark />
+          <div className="hidden items-center gap-1 min-[1100px]:flex min-[1500px]:gap-2 min-[1800px]:gap-4">
+            <CityDropdown
+              value={selectedCity}
+              onChange={handleCityChange}
+              buttonClassName="min-[1800px]:px-4 min-[1800px]:py-2.5 min-[1800px]:text-sm"
+            />
+            <button
+              type="button"
+              onClick={() => navigate('/institutes')}
+              aria-label="Search institutes"
+              className="inline-flex h-9 w-9 items-center justify-center text-slate-500 transition-colors hover:text-brand-blue min-[1800px]:h-11 min-[1800px]:w-11"
+            >
+              <Search className="h-5 w-5 min-[1800px]:h-6 min-[1800px]:w-6" />
+            </button>
             <Button
               size="sm"
-              variant="ghost"
-              className="whitespace-nowrap rounded-full px-2.5 !text-white hover:bg-white/10 hover:!text-white"
+              variant="outline"
+              className="whitespace-nowrap rounded-lg border-blue-100 bg-blue-50 px-2.5 py-2 text-xs text-blue-700 hover:bg-blue-100 min-[1800px]:px-5 min-[1800px]:py-3 min-[1800px]:text-base"
             >
-              Login
+              <LogIn className="h-4 w-4" />
+              Login / Sign up
             </Button>
             <Link to="/institutes">
               <Button
                 size="sm"
-                variant="secondary"
-                className="whitespace-nowrap rounded-full px-3.5"
+                variant="green"
+                className="whitespace-nowrap rounded-lg px-2.5 py-2 text-xs min-[1800px]:px-6 min-[1800px]:py-3 min-[1800px]:text-base"
               >
                 List Your Institute
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -110,7 +121,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex items-center justify-center rounded-full border border-white/25 bg-white/5 p-2 text-white transition-colors hover:bg-white/15 xl:hidden"
+            className="inline-flex items-center justify-center rounded-full border border-slate-200 bg-white p-2 text-slate-700 transition-colors hover:bg-slate-50 min-[1100px]:hidden"
             aria-label="Toggle navigation menu"
             aria-expanded={mobileOpen}
           >
@@ -119,7 +130,7 @@ export function Header() {
         </div>
 
         {mobileOpen && (
-          <div className="border-t border-white/15 px-3 py-3 xl:hidden sm:px-5">
+          <div className="mt-3 border-t border-slate-200 px-1 py-3 min-[1100px]:hidden">
             <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
               {NAV_ITEMS.map((item) => (
                 <NavLink
@@ -130,8 +141,8 @@ export function Header() {
                   className={({ isActive }) =>
                     `rounded-xl px-3.5 py-2.5 text-sm font-semibold transition-colors ${
                       isActive
-                        ? 'bg-white/10 text-orange-200'
-                        : 'text-white/90 hover:bg-white/10 hover:text-white'
+                        ? 'bg-brand-ice text-brand-blue'
+                        : 'text-slate-700 hover:bg-slate-50 hover:text-brand-blue'
                     }`
                   }
                 >
@@ -139,19 +150,19 @@ export function Header() {
                 </NavLink>
               ))}
             </nav>
-            <div className="mt-3 flex flex-col gap-2.5 border-t border-white/15 pt-3">
+            <div className="mt-3 flex flex-col gap-2.5 border-t border-slate-200 pt-3">
               <CityDropdown
                 value={selectedCity}
                 onChange={handleCityChange}
                 fullWidth
-                dark
               />
               <Button
-                variant="ghost"
+                variant="outline"
                 size="md"
-                className="w-full rounded-full border border-white/25 !text-white hover:bg-white/10 hover:!text-white"
+                className="w-full rounded-full"
               >
-                Login
+                <LogIn className="h-4 w-4" />
+                Login / Sign up
               </Button>
               <Link to="/institutes" onClick={() => setMobileOpen(false)}>
                 <Button className="w-full rounded-full" size="md">

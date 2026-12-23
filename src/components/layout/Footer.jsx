@@ -6,24 +6,23 @@ import { Button } from '../ui/Button';
 
 export function Footer() {
   return (
-    <footer className="bg-[#071b35] text-slate-300">
+    <footer className="border-t border-slate-200 bg-white text-slate-600">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="space-y-4 lg:col-span-4">
             <Link to="/" className="inline-flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white p-1.5 shadow-sm ring-1 ring-white/20">
+              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-ice p-1.5 shadow-sm ring-1 ring-slate-200">
                 <img src={logo} alt="Shiksha Aadhar India" className="h-full w-full" />
               </div>
               <div>
-                <div className="text-lg font-extrabold tracking-tight text-white">
-                  {SITE_INFO.brandName}{' '}
-                  <span className="text-[#087f47]">{SITE_INFO.brandSuffix}</span>
+                <div className="text-lg font-extrabold tracking-tight text-brand-blue">
+                  {SITE_INFO.brandName} {SITE_INFO.brandSuffix}
                 </div>
-                <p className="text-xs font-semibold text-brand-gold">{SITE_INFO.tagline}</p>
+                <p className="text-xs font-semibold text-slate-500">{SITE_INFO.tagline}</p>
               </div>
             </Link>
-            <p className="max-w-sm text-sm leading-relaxed text-slate-300">
+            <p className="max-w-sm text-sm leading-relaxed text-slate-600">
               {SITE_INFO.heroSubtitle}
             </p>
             <div className="flex flex-wrap gap-2.5 pt-1">
@@ -44,7 +43,7 @@ export function Footer() {
 
           {/* Quick Links */}
           <div className="lg:col-span-2">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-white">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-brand-blue">
               Quick Links
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm">
@@ -58,9 +57,9 @@ export function Footer() {
                 <li key={item.to}>
                   <Link
                     to={item.to}
-                    className="group inline-flex items-center gap-1.5 font-medium text-slate-300 hover:text-white transition-colors"
+                    className="group inline-flex items-center gap-1.5 font-medium text-slate-600 transition-colors hover:text-brand-blue"
                   >
-                    <ArrowRight className="h-3 w-3 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all text-brand-green" />
+                    <ArrowRight className="h-3 w-3 -translate-x-1 text-brand-green opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />
                     <span>{item.label}</span>
                   </Link>
                 </li>
@@ -70,7 +69,7 @@ export function Footer() {
 
           {/* Categories */}
           <div className="lg:col-span-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-white">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-brand-blue">
               Education Categories
             </h3>
             <ul className="mt-4 grid grid-cols-1 gap-2.5 text-sm">
@@ -78,7 +77,7 @@ export function Footer() {
                 <li key={cat.id}>
                   <Link
                     to={`/institutes?category=${encodeURIComponent(cat.name)}`}
-                    className="font-medium text-slate-300 hover:text-white transition-colors"
+                    className="font-medium text-slate-600 transition-colors hover:text-brand-blue"
                   >
                     {cat.name}
                   </Link>
@@ -89,25 +88,25 @@ export function Footer() {
 
           {/* Contact Card */}
           <div className="lg:col-span-3">
-            <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-5 shadow-sm">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-white">
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 shadow-sm">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-brand-blue">
                 Find Your Next Step
               </h3>
-              <p className="mt-2 text-xs leading-relaxed text-slate-400">
+              <p className="mt-2 text-xs leading-relaxed text-slate-600">
                 Explore education options by category and city to build your shortlist.
               </p>
-              <div className="mt-4 space-y-3 border-t border-white/10 pt-4 text-xs text-slate-200">
+              <div className="mt-4 space-y-3 border-t border-slate-200 pt-4 text-xs text-slate-700">
                 <a
                   href={`mailto:${SITE_INFO.email}`}
-                  className="flex items-start gap-2.5 hover:text-white transition-colors"
+                  className="flex items-start gap-2.5 transition-colors hover:text-brand-blue"
                 >
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/10 text-brand-ice">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand-ice text-brand-blue">
                     <Mail className="h-3.5 w-3.5" />
                   </span>
                   <span className="pt-1 font-medium break-all">{SITE_INFO.email}</span>
                 </a>
                 <div className="flex items-start gap-2.5">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand-emerald/15 text-emerald-300">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-brand-emerald/15 text-brand-green">
                     <MapPin className="h-3.5 w-3.5" />
                   </span>
                   <span className="pt-0.5 leading-relaxed">{SITE_INFO.address}</span>
@@ -118,15 +117,14 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Crisp Brand Bottom Bar */}
-      <div className="border-t border-white/10 bg-[#041326] text-xs text-slate-300">
+      <div className="border-t border-slate-200 bg-slate-50 text-xs text-slate-600">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-4 sm:flex-row sm:px-6 lg:px-8">
           <p>
             © 2026 {SITE_INFO.brandName} {SITE_INFO.brandSuffix}. All rights reserved.
           </p>
           <p>
             Designed &amp; Developed by{' '}
-            <span className="font-semibold text-brand-gold">{SITE_INFO.credit}</span>
+            <span className="font-semibold text-brand-blue">{SITE_INFO.credit}</span>
           </p>
         </div>
       </div>

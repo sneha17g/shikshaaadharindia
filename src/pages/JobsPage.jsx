@@ -514,25 +514,25 @@ export default function JobsPage() {
   return (
     <div className="bg-[#F7F9FC] text-slate-800">
       {/* 1 & 2: Breadcrumb + Hero Section */}
-      <section className="relative -mt-[86px] overflow-hidden bg-gradient-to-br from-[#032d62] via-brand-blue to-[#0a5b9e] pt-[calc(3rem_+_86px)] pb-12 text-white sm:-mt-[94px] sm:pt-[calc(4rem_+_94px)] sm:pb-16">
+      <section className="relative overflow-hidden border-b border-slate-200 bg-gradient-to-br from-white via-white to-brand-ice py-12 text-slate-800 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <nav aria-label="Breadcrumb" className="text-xs font-medium text-slate-300">
-            <Link to="/" className="hover:text-[#F4A340] transition-colors">
+          <nav aria-label="Breadcrumb" className="text-xs font-medium text-slate-500">
+            <Link to="/" className="transition-colors hover:text-brand-blue">
               Home
             </Link>
             <span className="mx-2 text-slate-400">/</span>
-            <span className="font-semibold text-white">Jobs</span>
+            <span className="font-semibold text-brand-blue">Jobs</span>
           </nav>
 
           <div className="mt-4 max-w-3xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-[#F4A340]">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-blue/10 bg-brand-ice px-3 py-1 text-xs font-semibold text-brand-blue">
               <Briefcase className="h-3.5 w-3.5" />
               Education Career Portal
             </span>
-            <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl">
+            <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-brand-blue sm:text-4xl lg:text-5xl">
               Find the Right Teaching Job for Your Career
             </h1>
-            <p className="mt-3 text-sm leading-relaxed text-slate-200 sm:text-base">
+            <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
               Schools, coaching centres, colleges, and IT institutes are hiring qualified educators
               across India. Search vacancies and apply directly.
             </p>
@@ -541,7 +541,7 @@ export default function JobsPage() {
           {/* Search Interface */}
           <form
             onSubmit={handleHeroSearch}
-            className="mt-8 grid gap-2.5 rounded-2xl bg-white p-2.5 text-slate-800 shadow-xl sm:grid-cols-12"
+            className="mt-8 grid gap-2.5 rounded-2xl border border-slate-200 bg-white p-2.5 text-slate-800 shadow-lg shadow-slate-900/5 sm:grid-cols-12"
           >
             <div className="flex items-center gap-2.5 px-3 py-2 sm:col-span-5">
               <Search className="h-4 w-4 shrink-0 text-[#3975BB]" />

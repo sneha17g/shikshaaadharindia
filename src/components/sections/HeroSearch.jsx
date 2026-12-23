@@ -28,14 +28,14 @@ export function HeroSearch() {
   };
 
   return (
-    <section className="relative -mt-[86px] overflow-hidden border-b border-brand-blue-dark bg-gradient-to-br from-[#032d62] via-brand-blue to-[#0a5b9e] pt-[calc(3.5rem_+_86px)] pb-14 text-white sm:-mt-[94px] sm:pt-[calc(4.5rem_+_94px)] sm:pb-18 lg:pt-[calc(5.5rem_+_94px)] lg:pb-22">
+    <section className="relative overflow-hidden border-b border-slate-200 bg-gradient-to-br from-white via-white to-brand-ice py-12 text-slate-800 sm:py-16 lg:py-20">
       {/* Subtle architectural background grid */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-[0.35]"
         style={{
           backgroundImage:
-            'radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.15) 1px, transparent 0)',
+            'radial-gradient(circle at 1px 1px, rgba(6, 70, 143, 0.06) 1px, transparent 0)',
           backgroundSize: '28px 28px',
         }}
       />
@@ -43,21 +43,21 @@ export function HeroSearch() {
       {/* Ambient logo-palette glow accents */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-28 -right-24 h-96 w-96 rounded-full bg-sky-300/20 blur-3xl"
+        className="pointer-events-none absolute -top-28 -right-24 h-96 w-96 rounded-full bg-sky-300/10 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-28 -left-24 h-80 w-80 rounded-full bg-brand-emerald/20 blur-3xl"
+        className="pointer-events-none absolute -bottom-28 -left-24 h-80 w-80 rounded-full bg-brand-emerald/10 blur-3xl"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/3 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-brand-gold/10 blur-3xl"
+        className="pointer-events-none absolute top-1/3 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-brand-gold/5 blur-3xl"
       />
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         {/* Left Marketplace Copy & Search */}
         <div className="lg:col-span-7">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm backdrop-blur">
+          <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-brand-blue shadow-sm">
             <span className="h-2 w-2 rounded-full bg-brand-emerald animate-pulse" />
             <span>{SITE_INFO.tagline}</span>
               <span className="rounded-full bg-brand-gold px-2 py-0.5 text-[10px] font-bold text-[#26344a]">
@@ -65,12 +65,12 @@ export function HeroSearch() {
             </span>
           </div>
 
-          <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-[3.15rem] lg:leading-[1.1]">
+          <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-brand-blue sm:text-4xl lg:text-[3.15rem] lg:leading-[1.1]">
             Your Complete Education &amp;{' '}
-            <span className="text-brand-gold">Career Discovery Platform</span>
+            <span className="text-brand-green">Career Discovery Platform</span>
           </h1>
 
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-blue-100 sm:text-lg">
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
             Find institutes, explore courses, connect with teachers and discover teaching
             opportunities — all in one place.
           </p>
@@ -78,7 +78,7 @@ export function HeroSearch() {
           {/* Elevated Marketplace Search Bar */}
           <form
             onSubmit={handleSearch}
-            className="mt-8 rounded-2xl border border-white/70 bg-white p-2 shadow-2xl shadow-slate-950/25 ring-4 ring-white/10 sm:flex sm:items-center sm:gap-2"
+            className="mt-8 rounded-2xl border border-slate-200 bg-white p-2 shadow-lg shadow-slate-900/5 sm:flex sm:items-center sm:gap-2"
           >
             <div className="flex flex-1 items-center gap-2.5 px-3 py-2">
               <Search className="h-4.5 w-4.5 shrink-0 text-brand-blue" />
@@ -118,14 +118,14 @@ export function HeroSearch() {
           </form>
 
           {/* Popular Quick Chips */}
-          <div className="mt-5 flex flex-wrap items-center gap-2 text-xs text-blue-100">
-            <span className="font-semibold text-white">Popular:</span>
+          <div className="mt-5 flex flex-wrap items-center gap-2 text-xs text-slate-600">
+            <span className="font-semibold text-brand-blue">Popular:</span>
             {['Schools', 'Coaching Centres', 'Computer & IT', 'Home Tuition'].map((tag) => (
               <button
                 key={tag}
                 type="button"
                 onClick={() => navigate(`/institutes?category=${encodeURIComponent(tag)}`)}
-                className="rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 font-semibold text-white backdrop-blur hover:border-white/50 hover:bg-white/20 transition-all cursor-pointer"
+                className="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 font-semibold text-slate-700 transition-all hover:border-brand-blue/30 hover:bg-brand-ice cursor-pointer"
               >
                 {tag}
               </button>
@@ -133,27 +133,27 @@ export function HeroSearch() {
           </div>
 
           {/* Marketplace Trust Strip */}
-          <div className="mt-8 grid grid-cols-3 gap-4 border-t border-white/20 pt-6 sm:max-w-lg">
+          <div className="mt-8 grid grid-cols-3 gap-4 border-t border-slate-200 pt-6 sm:max-w-lg">
             <div>
-              <p className="flex items-center gap-1.5 text-base font-extrabold text-white sm:text-lg">
+              <p className="flex items-center gap-1.5 text-base font-extrabold text-brand-blue sm:text-lg">
                 <ShieldCheck className="h-4 w-4 text-brand-green" />
                 4,500+
               </p>
-              <p className="text-xs font-medium text-blue-100">Verified Listings</p>
+              <p className="text-xs font-medium text-slate-500">Verified Listings</p>
             </div>
             <div>
-              <p className="flex items-center gap-1.5 text-base font-extrabold text-white sm:text-lg">
+              <p className="flex items-center gap-1.5 text-base font-extrabold text-brand-blue sm:text-lg">
                 <MapPin className="h-4 w-4 text-brand-blue" />
                 10+ Cities
               </p>
-              <p className="text-xs font-medium text-blue-100">Across India</p>
+              <p className="text-xs font-medium text-slate-500">Across India</p>
             </div>
             <div>
-              <p className="flex items-center gap-1.5 text-base font-extrabold text-white sm:text-lg">
+              <p className="flex items-center gap-1.5 text-base font-extrabold text-brand-blue sm:text-lg">
                 <PhoneCall className="h-4 w-4 text-[#b57409]" />
                 Direct
               </p>
-              <p className="text-xs font-medium text-blue-100">Institute Connect</p>
+              <p className="text-xs font-medium text-slate-500">Institute Connect</p>
             </div>
           </div>
         </div>
